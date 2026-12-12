@@ -1,0 +1,4 @@
+# نهايات أسطر LF دائمًا (عشان سكربتات bash تشتغل على لينكس)
+* text=auto eol=lf
+*.sh text eol=lf
+*.py text eol=lf

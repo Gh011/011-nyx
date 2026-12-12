@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# نسخ احتياطية ومخرجات تجارب
+*.zip
+*.png
+
+# صور مصدرية (فيها حقوق؛ الفن مخبوز أصلًا في art.py و emblems.py)
+*.jpg
+*.jpeg
+*.webp
+assets/
+
+# نظام
+.DS_Store
+Thumbs.db
