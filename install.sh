@@ -15,6 +15,13 @@ sudo cp -r "$SRC"/tools_impl "$DIR"/
 [ -f "$SRC/requirements.txt" ] && sudo cp "$SRC/requirements.txt" "$DIR"/
 [ -f "$SRC/README.md" ] && sudo cp "$SRC/README.md" "$DIR"/
 
+# رقم النسخة (يستخدمه أمر: 011 update)
+if VER="$(git -C "$SRC" rev-parse HEAD 2>/dev/null)"; then
+  echo "$VER" | sudo tee "$DIR/VERSION" >/dev/null
+else
+  sudo rm -f "$DIR/VERSION"
+fi
+
 # صلاحيات مفتوحة للقراءة والتنفيذ للجميع (عشان أي مستخدم يشغّلها)
 sudo chmod -R a+rX "$DIR"
 
@@ -31,13 +38,11 @@ fi
 
 # 3) إنشاء الأمر العام "011"
 echo "[*] إنشاء أمر 011 ..."
-sudo tee /usr/local/bin/011 >/dev/null <<EOF
-#!/usr/bin/env bash
-cd "$DIR" && exec python3 app.py "\$@"
-EOF
-sudo chmod 755 /usr/local/bin/011
+sudo install -m 755 "$SRC/011.sh" /usr/local/bin/011
 
 echo ""
 echo "[✓] تم التركيب! شغّل الأداة من أي مكان بكتابة:"
 echo "      011"
+echo "    وللتحديث:"
+echo "      011 update"
 echo ""
