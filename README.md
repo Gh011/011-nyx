@@ -18,10 +18,7 @@
 
 ## التركيب (موصى به)
 ```bash
-git clone https://github.com/Gh011/011-nyx
-cd 011-nyx
-chmod +x install.sh
-./install.sh
+git clone https://github.com/Gh011/011-nyx && bash 011-nyx/install.sh
 ```
 بعدها شغّلها من أي مكان بأمر واحد:
 ```bash
@@ -35,10 +32,10 @@ chmod +x install.sh
 ```
 لو نسختك قديمة وما فيها التحديث، ادخل مجلد `011-nyx` وحدّث يدويًا مرة وحدة:
 ```bash
-git pull && ./install.sh
+git pull && bash install.sh
 ```
 
-للإزالة: `./uninstall.sh`
+للإزالة: `bash uninstall.sh`
 
 ## أو تشغيل مباشر (بدون تركيب)
 ```bash
