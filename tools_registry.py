@@ -66,6 +66,15 @@ TOOLS = [
         "cat": "آلي",
         "gui": False,
     },
+    {
+        "id": "update",
+        "name": "Update",
+        "icon": "↻",
+        "tag": "تحديث الأداة",
+        "desc": "يجيب آخر نسخة من GitHub ويركّبها ويعيد تشغيل الأداة",
+        "cat": "النظام",
+        "gui": False,
+    },
 ]
 
 
