@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 import analyzer
+import error_tr
 import theme as T
 import tool_screen as TS
 
@@ -70,10 +71,13 @@ def warn(msg):
 def ask(label, default=None, required=False):
     """سؤال نصّي؛ يرجّع القيمة، أو None لو فاضي وغير مطلوب، أو CANCEL لو طلب رجوع"""
     tip = T.paint(f"  [{default}]", T.DIM) if default else ""
-    hint = T.paint(T.rtl("  (q رجوع)"), T.DIM)
+    hint = T.paint(T.rtl("(q رجوع)"), T.DIM)
     while True:
-        sys.stdout.write(T.paint("  ◆ ", T.ACCENT) + T.paint(T.rtl(label), T.TEXT) + tip
-                         + hint + T.paint("  ‹ ", T.DIM))
+        # السؤال العربي بسطر لحاله، وسطر الإدخال نظيف تحته — عشان الكتابة
+        # اللاتينية ما تختلط بالعربي فتنعكس في الطرفية
+        print(T.paint("  ◆ ", T.ACCENT) + T.paint(T.rtl(label), T.TEXT) + tip
+              + "   " + hint)
+        sys.stdout.write(T.paint("  ‹ ", T.ACCENT))
         sys.stdout.flush()
         try:
             val = input().strip()
@@ -170,6 +174,28 @@ def show_analysis(tool_id, text, target=None):
         print("  " + T.paint(T.rtl("ما طلع شي واضح — راجع المخرجات فوق"), T.MUTED))
 
 
+def show_errors(text, cmd=None):
+    """مترجم الأخطاء: لو فيه خطأ إنجليزي معروف، يشرحه بالعربي مع الحل"""
+    issues = error_tr.translate(text, cmd)
+    if not issues:
+        return
+    print()
+    print(T.paint("  ⚠ ", T.ACCENT)
+          + T.paint(T.rtl("مترجم الأخطاء"), T.WHITE, bold=True))
+    print(T.paint("  " + "─" * 46, T.DIM))
+    wrapw = min(64, W() - 12)
+    for it in issues:
+        print("  " + T.paint("✗ ", SEV["red"][0])
+              + T.paint(T.rtl("المشكلة: "), T.WHITE, bold=True))
+        for ln in wrap_ar(it["problem"], wrapw):
+            print("      " + T.paint(T.rtl(ln), T.MUTED))
+        print("  " + T.paint("➜ ", SEV["green"][0])
+              + T.paint(T.rtl("الحل: "), T.WHITE, bold=True))
+        for ln in wrap_ar(it["fix"], wrapw):
+            print("      " + T.paint(T.rtl(ln), SEV["green"][0]))
+        print()
+
+
 def run_cmd(cmd, note=None, analyze=None, target=None):
     """يشغّل أمرًا حقيقيًا ويعرض مخرجاته مباشرة (بسرعته الكاملة)، ثم يحلّلها.
     analyze = id الأداة لتشغيل المحلّل. Ctrl+C يوقف الأداة ويحلّل اللي طلع."""
@@ -202,6 +228,7 @@ def run_cmd(cmd, note=None, analyze=None, target=None):
     print()
     rule()
     out = "".join(captured)
+    show_errors(out, cmd)
     if analyze:
         show_analysis(analyze, out, target)
     return out

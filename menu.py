@@ -80,7 +80,7 @@ def footer_lines(selected):
     d = "  " + T.paint("› ", T.ACCENT) + T.paint(desc, T.MUTED) + T.paint(gui, T.DIM)
     hint = ("  " + T.paint("↑↓", T.ACCENT) + T.paint(T.rtl(" تنقّل") + "   ", T.DIM)
             + T.paint("Enter", T.ACCENT) + T.paint(T.rtl(" تشغيل") + "   ", T.DIM)
-            + T.paint("1-6", T.ACCENT) + T.paint(T.rtl(" سريع") + "   ", T.DIM)
+            + T.paint("1-7", T.ACCENT) + T.paint(T.rtl(" سريع") + "   ", T.DIM)
             + T.paint("q/←", T.ACCENT) + T.paint(T.rtl(" رجوع"), T.DIM))
     return [d, "", hint]
 
